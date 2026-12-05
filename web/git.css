@@ -26,7 +26,7 @@ body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 .gw-cover__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .gw-cover b { position: absolute; left: 7cqw; right: 7cqw; bottom: 6cqw; font-family: var(--font-display); font-stretch: var(--stretch-condensed); font-size-adjust: var(--cap-adjust);
   font-weight: 800; font-size: var(--fs, 30cqw); line-height: 0.86; letter-spacing: -0.01em; color: #fff; text-transform: lowercase; overflow-wrap: anywhere; text-shadow: 0 2px 18px #0006; }
-.gw-cover small { position: absolute; left: 7cqw; top: 6cqw; font: 700 7.5cqw/1 var(--font-body); color: #ffffffc0; letter-spacing: 0.04em; }
+.gw-cover small { position: absolute; left: 7cqw; top: 6cqw; font: 700 7.5cqw/1 var(--font-body); color: #fff; letter-spacing: 0.04em; text-shadow: 0 1px 6px #0000008c; }
 
 /* covers inside the collage keep the collage's absolute placement */
 .w26-collage > .gw-cover { position: absolute; }
@@ -187,10 +187,13 @@ body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 .gw-agents__row span { font: 400 11px/14px "JetBrains Mono", ui-monospace, monospace; color: var(--white-muted); white-space: nowrap; }
 .gw-agents__row i { display: block; height: 10px; border-radius: 5px; background: #ffffff0d; overflow: hidden; }
 .gw-agents__row s { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--key); transform: scaleX(0); transform-origin: left; }
-.gw-agents__row + .gw-agents__row s { background: color-mix(in srgb, var(--key) 55%, #ffffff10); }
 .gw-agents.is-in .gw-agents__row s { transform: none; transition: transform 1100ms var(--ease-out) var(--d); }
 .gw-agents__foot { display: flex; margin-top: 16px; border-top: 1px solid #ffffff10; }
 .gw-agents__foot p { flex: 1; margin: 0; padding: 12px 16px 14px; }
 .gw-agents__foot p + p { border-left: 1px solid #ffffff10; }
 .gw-agents__foot b { display: block; font: 800 30px/1 var(--font-display); font-stretch: 62%; color: var(--key); }
 .gw-agents__foot span { font: 400 12px/16px var(--font-body); color: var(--white-muted); }
+.gw-sky__tag.is-flip::after { left: auto; right: 9px; }
+.gw-code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
+.gw-tokbody { color: #ffffffcc; }
+.gw-tokbody b { color: var(--key); }

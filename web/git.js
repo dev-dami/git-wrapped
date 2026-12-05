@@ -105,7 +105,7 @@
       '<div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">Your top languages</h2><ol class="w26-ranklist">' +
       L.map(function (l, i) {
         return '<li' + (i ? '' : ' class="is-active"') + ' data-reveal><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-ranklist__t">' + esc(l.name) + '</span>' +
-          (i ? '<svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg>' : '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">' + l.share + '% of every line you touched</span>') + '</li>';
+          (i ? '<svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg>' : '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">' + l.share + '% of your code this year</span>') + '</li>';
       }).join('') + '</ol></div>'));
 
     P.push(page('data-theme="lilac" data-art="rings" data-grain data-next data-share="Share this story"',
@@ -154,7 +154,7 @@
       '<p class="w26-body" data-reveal="fade" data-delay="1500" style="margin-top:22px">Your commit messages, by the numbers.' + (W.some(function (w) { return w.word === 'wip'; }) ? '<br>We won’t mention the <b>wip</b>s.' : '') + '</p></div>'));
 
     if (G && G.prs) P.push(page('data-theme="coral" data-glows data-grain data-timer="4200" data-next data-share="Share this story"',
-      '<div class="w26-story__body w26-story__body--top" style="padding-top:136px"><p class="w26-eyebrow" data-reveal>Pull requests you opened</p>' +
+      '<div class="w26-story__body w26-story__body--top" style="padding-top:170px"><p class="w26-eyebrow" data-reveal>Pull requests you opened</p>' +
       '<p class="w26-hero gw-hero-md" data-w26-count="' + G.prs + '" data-reveal>0</p>' +
       (G.recent && G.recent.length ? '<div class="gw-prs gw-anim" data-reveal="scale"><div class="gw-prs__head"><span>recently merged</span><span>' + G.login + '</span></div><ul>' +
         G.recent.slice(0, 4).map(function (r, i) {
@@ -178,20 +178,20 @@
         '<p><b data-w26-count="' + A.toolCalls + '" data-delay="900">0</b><span>tool calls run</span></p></div></div>' +
         '<p class="w26-body gw-scrim" data-reveal="fade" data-delay="1700" style="margin-top:24px">' + (A.word ? 'Your favourite word to them:<br><b>“' + esc(A.word) + '”</b>.' : 'You set the direction. They typed.') + '</p></div>'));
 
-      var big = A.tokens >= 2e9, per = big ? 1e6 : 1e3, tok = Math.round(A.tokens / per), works = Math.round(A.tokens / 1.2e6);
+      var big = A.tokens >= 1e10 ? 2 : A.tokens >= 2e6 ? 1 : 0, per = [1e3, 1e6, 1e9][big], tok = Math.round(A.tokens / per), works = Math.round(A.tokens / 1.2e6);
       P.push(page('data-theme="lilac" data-art="rings" data-grain data-next data-share="Share this story"',
         '<div class="w26-story__body w26-story__body--count"><div class="w26-count gw-scrim">' +
         '<p class="w26-label w26-label--praise" data-count-label data-reveal>Warming up</p>' +
         '<p class="w26-hero w26-hero--stat" data-w26-count="' + tok + '" data-preset="minutes" data-labels="Warming up|Busy|Heavy|Industrial" data-reveal>0</p>' +
-        '<p class="w26-h">' + (big ? 'million' : 'thousand') + ' tokens</p></div>' +
-        '<p class="w26-body" data-reveal="fade" data-delay="3400" style="margin-top:40px">' + (works >= 2 ? 'That’s Shakespeare’s complete works,<br><b>' + n(works) + ' times over</b>.' : 'Read, thought and written<br>on your behalf.') +
-        (A.models && A.models[0] ? '<br>Mostly on <b>' + esc(A.models[0].name) + '</b>.' : '') + '</p></div>'));
+        '<p class="w26-h">' + ['thousand', 'million', 'billion'][big] + ' tokens</p></div>' +
+        '<p class="w26-body gw-tokbody" data-reveal="fade" data-delay="3400" style="margin-top:40px">' + (works >= 2 ? 'That’s Shakespeare’s complete works,<br><b>' + n(works) + ' times over</b>.' : 'Read, thought and written<br>on your behalf.') +
+        (A.models && A.models[0] ? '<br>Mostly on <b class="gw-code">' + esc(A.models[0].name) + '</b>.' : '') + '</p></div>'));
 
       if (A.tools && A.tools.length >= 3) P.push(page('data-theme="lilac" data-glows data-grain data-timer="3600" data-next data-share="Share this story" data-badge="TOP|' + A.tools.length + '"',
         '<div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">What your agents<br>reached for</h2><ol class="w26-ranklist">' +
         A.tools.map(function (t, i) {
           return '<li' + (i ? '' : ' class="is-active"') + ' data-reveal><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-ranklist__t">' + esc(t.name) + '</span>' +
-            (i ? '<svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg>' : '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">' + n(t.n) + ' calls, ' + t.share + '% of all</span>') + '</li>';
+            (i ? '<svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg>' : '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">' + n(t.n) + ' calls, ' + t.share + '% of all calls</span>') + '</li>';
         }).join('') + '</ol></div>'));
     }
 

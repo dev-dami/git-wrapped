@@ -82,7 +82,9 @@ window.GWSkyline = function (host, o) {
     renderer.render(scene, cam);
     if (tag) {
       const pb = bars[peak]; v3.set(pb.x, pb.h * easeOut((t - pb.w * 26) / 650) + 0.6, pb.z).project(cam);
-      tag.style.transform = `translate(${((v3.x + 1) / 2 * W).toFixed(1)}px, ${((1 - v3.y) / 2 * H).toFixed(1)}px)`;
+      const x = (v3.x + 1) / 2 * W, tw = tag.offsetWidth, flip = x - 10 + tw > W - 12;   // near the right edge, hang the tag to the left of its leader
+      tag.classList.toggle('is-flip', flip);
+      tag.style.transform = `translate(${(flip ? x - tw + 20 : x).toFixed(1)}px, ${((1 - v3.y) / 2 * H).toFixed(1)}px)`;
       tag.classList.toggle('is-in', t > weeks * 26 + 500);
     }
     raf = requestAnimationFrame(frame);
