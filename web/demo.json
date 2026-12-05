@@ -1,0 +1,269 @@
+{
+ "year": 2026,
+ "name": "Dami",
+ "commits": 1284,
+ "activeDays": 263,
+ "perDay": 4.9,
+ "first": {
+  "date": "Jan 2",
+  "time": "12:14 AM",
+  "message": "fix typo in readme",
+  "repo": "kiln"
+ },
+ "busiest": {
+  "date": "Mar 12",
+  "commits": 47
+ },
+ "streak": {
+  "days": 41,
+  "from": "Mar 3",
+  "to": "Apr 12"
+ },
+ "calendar": {},
+ "hours": [
+  62,
+  41,
+  18,
+  6,
+  2,
+  1,
+  3,
+  9,
+  21,
+  38,
+  52,
+  61,
+  44,
+  57,
+  66,
+  71,
+  69,
+  74,
+  63,
+  70,
+  88,
+  104,
+  121,
+  143
+ ],
+ "peakHour": 23,
+ "languages": [
+  {
+   "name": "TypeScript",
+   "share": 46
+  },
+  {
+   "name": "Python",
+   "share": 21
+  },
+  {
+   "name": "Rust",
+   "share": 14
+  },
+  {
+   "name": "CSS",
+   "share": 9
+  },
+  {
+   "name": "Shell",
+   "share": 4
+  }
+ ],
+ "languageCount": 11,
+ "added": 182404,
+ "removed": 96112,
+ "files": 3210,
+ "repoCount": 14,
+ "repos": [
+  {
+   "name": "kiln",
+   "commits": 412,
+   "added": 61230,
+   "removed": 28410,
+   "activeDays": 121,
+   "lang": "TypeScript"
+  },
+  {
+   "name": "mosaic",
+   "commits": 268,
+   "added": 40118,
+   "removed": 22904,
+   "activeDays": 88,
+   "lang": "Rust"
+  },
+  {
+   "name": "gitwrapped",
+   "commits": 171,
+   "added": 18877,
+   "removed": 6120,
+   "activeDays": 34,
+   "lang": "JavaScript"
+  },
+  {
+   "name": "pelican",
+   "commits": 133,
+   "added": 15660,
+   "removed": 11002,
+   "activeDays": 47,
+   "lang": "Python"
+  },
+  {
+   "name": "dotfiles",
+   "commits": 96,
+   "added": 2214,
+   "removed": 1870,
+   "activeDays": 61,
+   "lang": "Shell"
+  }
+ ],
+ "words": [
+  {
+   "word": "fix",
+   "n": 312
+  },
+  {
+   "word": "add",
+   "n": 288
+  },
+  {
+   "word": "update",
+   "n": 141
+  },
+  {
+   "word": "wip",
+   "n": 41
+  },
+  {
+   "word": "revert",
+   "n": 17
+  }
+ ],
+ "persona": {
+  "name": "The Night Shipper",
+  "line": "You do your best work after dark, when the build is quiet and nobody pings you."
+ },
+ "collaborators": [
+  {
+   "name": "Ada",
+   "n": 38
+  },
+  {
+   "name": "Tunde",
+   "n": 21
+  },
+  {
+   "name": "Mira",
+   "n": 9
+  }
+ ],
+ "unit": "commits",
+ "github": {
+  "login": "dami",
+  "prs": 186,
+  "merged": 141,
+  "reviews": 63,
+  "issues": 48,
+  "newRepos": 9,
+  "contributions": 1702,
+  "recent": [
+   {
+    "title": "Stream the cover art instead of buffering it",
+    "number": 412,
+    "repo": "kiln",
+    "additions": 318,
+    "deletions": 96
+   },
+   {
+    "title": "Fix the off-by-one in week alignment",
+    "number": 88,
+    "repo": "mosaic",
+    "additions": 12,
+    "deletions": 9
+   },
+   {
+    "title": "Add the year picker",
+    "number": 57,
+    "repo": "gitwrapped",
+    "additions": 540,
+    "deletions": 41
+   },
+   {
+    "title": "Drop the legacy upload queue",
+    "number": 231,
+    "repo": "pelican",
+    "additions": 20,
+    "deletions": 1204
+   }
+  ]
+ },
+ "agents": {
+  "list": [
+   {
+    "name": "Claude Code",
+    "sessions": 612,
+    "subagents": 2140,
+    "prompts": 4870,
+    "toolCalls": 96400,
+    "tokens": 3900000000,
+    "output": 41000000,
+    "days": 211
+   },
+   {
+    "name": "Codex",
+    "sessions": 238,
+    "subagents": 0,
+    "prompts": 1310,
+    "toolCalls": 18200,
+    "tokens": 720000000,
+    "output": 9000000,
+    "days": 94
+   }
+  ],
+  "sessions": 850,
+  "subagents": 2140,
+  "prompts": 6180,
+  "toolCalls": 114600,
+  "tokens": 4620000000,
+  "output": 50000000,
+  "tools": [
+   {
+    "name": "Bash",
+    "n": 58100,
+    "share": 51
+   },
+   {
+    "name": "Read",
+    "n": 24300,
+    "share": 21
+   },
+   {
+    "name": "Edit",
+    "n": 17900,
+    "share": 16
+   },
+   {
+    "name": "Write",
+    "n": 7400,
+    "share": 6
+   },
+   {
+    "name": "Grep",
+    "n": 6900,
+    "share": 6
+   }
+  ],
+  "models": [
+   {
+    "name": "claude-opus-5-5",
+    "n": 40000
+   }
+  ],
+  "word": "ship",
+  "projects": [
+   {
+    "name": "kiln",
+    "n": 210
+   }
+  ]
+ }
+}

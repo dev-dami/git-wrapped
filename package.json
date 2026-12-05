@@ -1,0 +1,14 @@
+{
+  "name": "git-wrapped",
+  "version": "0.1.0",
+  "description": "Your year in code as a Wrapped-style story, from local git, the gh CLI, and Claude Code and Codex logs. Runs on your machine; nothing is uploaded.",
+  "type": "module",
+  "bin": { "git-wrapped": "src/cli.ts" },
+  "files": ["src", "web"],
+  "scripts": {
+    "start": "bun src/cli.ts",
+    "demo": "bun src/cli.ts --demo"
+  },
+  "engines": { "bun": ">=1.1" },
+  "license": "MIT"
+}
