@@ -29,7 +29,9 @@
     var size = canvas.clientWidth || 160, dpr = 2, S = size * dpr;
     canvas.width = canvas.height = S;
     var g = canvas.getContext('2d'), h = hash(repo.name), r = rng(h);
-    var ramp = RAMPS[['lilac', 'coral', 'lime'][h % 3]], months = GW.months(repo), tot = months.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var ramp = RAMPS[['lilac', 'coral', 'lime'][h % 3]], sq = GW.months(repo).map(Math.sqrt), sqTot = sq.reduce(function (a, b) { return a + b; }, 0) || 1;
+    // square-rooted, and every month keeps a sliver, so a year that bursts in one month still shows all its bands
+    var months = sq.map(function (v) { return v + sqTot * 0.06; }), tot = months.reduce(function (a, b) { return a + b; }, 0);
     var off = document.createElement('canvas'); off.width = off.height = S; var o = off.getContext('2d');
     o.fillStyle = '#1C1C1C'; o.fillRect(0, 0, S, S);
     var corner = h % 4, cx = (corner & 1 ? 0.92 : 0.08) * S + (r() - 0.5) * S * 0.2, cy = (corner & 2 ? 0.9 : 0.1) * S + (r() - 0.5) * S * 0.2;

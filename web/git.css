@@ -196,4 +196,5 @@ body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 .gw-sky__tag.is-flip::after { left: auto; right: 9px; }
 .gw-code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
 .gw-tokbody { color: #ffffffcc; }
-.gw-tokbody b { color: var(--key); }
+.gw-tokbody b { color: #fff; }
+.gw-diffcard--long .gw-diffcard__nums p { font-size: 23px; }

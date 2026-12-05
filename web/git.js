@@ -124,7 +124,7 @@
     /* ---- chapter 3: coral, the work ---- */
     P.push(page('data-theme="coral" data-art="blobs" data-grain data-timer="3400" data-next data-share="Share this story"',
       '<div class="w26-story__body"><h2 class="w26-h w26-h--light gw-scrim" data-reveal="title">' + (D.files >= 100 ? 'You touched<br><b>' + n(D.files) + ' files</b> this year' : 'You moved<br><b>' + n(D.added + D.removed) + ' lines</b> this year') + '</h2>' +
-      '<div class="gw-diffcard" data-reveal="scale"><div class="gw-diffcard__head"><span>' + D.year + '.diff</span><span>' + D.repoCount + ' repos</span></div>' +
+      '<div class="gw-diffcard' + (String(D.added).length + String(D.removed).length > 9 ? ' gw-diffcard--long' : '') + '" data-reveal="scale"><div class="gw-diffcard__head"><span>' + D.year + '.diff</span><span>' + D.repoCount + ' repos</span></div>' +
       '<div class="gw-diffcard__nums"><div><p>+<span data-w26-count="' + D.added + '" data-delay="250">0</span></p><small>lines added</small></div><div class="is-del"><p>−<span data-w26-count="' + D.removed + '" data-delay="450">0</span></p><small>lines deleted</small></div></div>' +
       '<div class="gw-diffcard__ratio"><i style="--a:' + Math.round(100 * D.added / (D.added + D.removed)) + '%"></i></div><div class="gw-diffcard__body"></div></div>' +
       '<p class="w26-body gw-scrim" data-reveal="fade" data-delay="1800" style="margin-top:24px">' + (D.removed > D.added * 0.4 ? 'Deleting code counts too.<br>You did plenty of it.' : 'You built far more than you broke.') + '</p></div>'));
