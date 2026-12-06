@@ -1,0 +1,200 @@
+/* Git Wrapped: the room around the phone frame and the git pieces the music system did not have (commit graph,
+   skyline, hour dial, repo covers, diff card, log window). Everything else is the Wrapped '26 Study bundle. */
+:root { color-scheme: dark; }
+html, body { margin: 0; height: 100%; background: #0e0e0e; overflow: hidden; }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+
+.gw-room { position: fixed; inset: 0; }
+.gw-fit { position: absolute; left: 50%; top: 50%; width: 402px; height: 874px; transform-origin: 50% 50%; }
+.gw-pager { border-radius: 44px; outline: none; user-select: none; -webkit-user-select: none; cursor: pointer; box-shadow: 0 0 0 1px #ffffff10, 0 40px 120px #000c; }
+.gw-pager > .w26-swipehint { z-index: 10; }
+.gw-pager:focus-visible { box-shadow: 0 0 0 2px var(--key); }
+@media (max-width: 520px) { html, body { background: var(--ground); } .gw-pager { border-radius: 0; box-shadow: none; } }
+
+/* the mark: a commit node in the 32 pt disc */
+.gw-mark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity var(--dur-flash) linear; }
+.w26-nowplaying:not(.is-closed) + .gw-mark { opacity: 0; }
+.gw-mark svg { width: 20px; height: 20px; fill: none; stroke: var(--ground); stroke-width: 2.4; stroke-linecap: round; }
+
+/* type helpers on the system scale */
+.gw-mono { font-family: var(--font-display); font-stretch: var(--stretch-condensed); font-size-adjust: var(--cap-adjust); font-weight: 700; }
+.gw-quote { quotes: "\201C" "\201D"; }
+.gw-quote::before { content: open-quote; } .gw-quote::after { content: close-quote; }
+
+/* ---------- repo cover: generated art (pieces.js GW.cover) with the name set in the condensed face ---------- */
+.gw-cover { position: relative; overflow: hidden; container-type: inline-size; background: var(--ground); }
+.gw-cover__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gw-cover b { position: absolute; left: 7cqw; right: 7cqw; bottom: 6cqw; font-family: var(--font-display); font-stretch: var(--stretch-condensed); font-size-adjust: var(--cap-adjust);
+  font-weight: 800; font-size: var(--fs, 30cqw); line-height: 0.86; letter-spacing: -0.01em; color: #fff; text-transform: lowercase; overflow-wrap: anywhere; text-shadow: 0 2px 18px #0006; }
+.gw-cover small { position: absolute; left: 7cqw; top: 6cqw; font: 700 7.5cqw/1 var(--font-body); color: #fff; letter-spacing: 0.04em; text-shadow: 0 1px 6px #0000008c; }
+
+/* covers inside the collage keep the collage's absolute placement */
+.w26-collage > .gw-cover { position: absolute; }
+.gw-repos { margin-top: 26px; }
+
+/* covers inside the collage keep the collage's absolute placement */
+.w26-collage > .gw-cover { position: absolute; }
+.gw-repos { margin-top: 26px; }
+
+
+/* trading card and share card hold covers where the music system had photos */
+.w26-card__photo .gw-cover { position: relative; }
+.w26-card__photo .gw-cover b, .w26-card__photo .gw-cover small { display: none; }
+
+/* closing */
+.gw-end .w26-h { margin-bottom: 27px; }
+.gw-replay { margin-top: 28px; }
+
+/* ---------- commit graph (page 1) ---------- */
+.gw-graph { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 35%, transparent 41% 60%, #000 68%); mask: linear-gradient(#000 0 35%, transparent 41% 60%, #000 68%); }
+.gw-graph path { fill: none; stroke: var(--key); stroke-width: 3; stroke-linecap: round; opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.gw-graph circle { fill: var(--ground); stroke: var(--key); stroke-width: 2.6; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.gw-graph circle.is-head { fill: var(--white); stroke: none; filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px var(--key)); }
+.gw-graph.is-in path { stroke-dashoffset: 0; transition: stroke-dashoffset 1400ms var(--ease-out) var(--d); }
+.gw-graph.is-in circle { transform: none; transition: transform var(--dur-enter) var(--ease-out) var(--d); }
+.w26-story__body { z-index: 1; }
+
+/* ---------- skyline (page 4) ---------- */
+.gw-sky { position: relative; width: 402px; height: 410px; flex: none; margin: -6px 0 -10px; }
+.gw-sky canvas { display: block; }
+.gw-sky__tag { position: absolute; left: 0; top: 0; z-index: 2; display: flex; gap: 6px; align-items: baseline; padding: 6px 11px; margin: -44px 0 0 -10px; border-radius: var(--radius-pill);
+  background: var(--white); color: var(--on-white); font: 400 13px/16px var(--font-body); white-space: nowrap; opacity: 0; transition: opacity 360ms linear; pointer-events: none; }
+.gw-sky__tag b { font-weight: 700; }
+.gw-sky__tag.is-in { opacity: 1; }
+
+/* ---------- dial (page 8) ---------- */
+.gw-dial { position: relative; width: 354px; height: 354px; margin-top: 6px; }
+.gw-dial svg { width: 100%; height: 100%; overflow: visible; }
+.gw-dial__face { fill: none; stroke: var(--key); stroke-opacity: 0.18; stroke-width: 1.5; stroke-dasharray: 2 6; }
+.gw-dial text { font: 400 11px var(--font-body); fill: var(--white-muted); }
+.gw-dial__bar { stroke: var(--key); stroke-width: 8; stroke-linecap: round; opacity: 0.55; }
+.gw-dial__bar.is-peak { stroke: var(--white); opacity: 1; filter: drop-shadow(0 0 10px #ffffffaa); }
+.gw-dial__hand circle { fill: var(--white); filter: drop-shadow(0 0 6px #fff); }
+.gw-dial__read { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); display: flex; justify-content: center; align-items: baseline; gap: 4px; }
+.gw-dial__read b { font-family: var(--font-display); font-stretch: var(--stretch-hero); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: 82px; line-height: 70px; letter-spacing: -0.02em; }
+.gw-dial__read span { font-family: var(--font-display); font-stretch: var(--stretch-display); font-size-adjust: var(--cap-adjust); font-weight: 450; font-size: 24px; letter-spacing: 0.05em; }
+
+/* ---------- diff card (page 10) ---------- */
+.gw-diffcard { width: 354px; margin-top: 28px; border-radius: 18px; background: #161616; border: 1px solid var(--card-stroke, #ffffff14); overflow: hidden; text-align: left; box-shadow: 0 24px 60px #0008; }
+.gw-diffcard__head { display: flex; justify-content: space-between; padding: 12px 16px; font: 400 12px/16px var(--font-body); color: var(--white-muted); border-bottom: 1px solid #ffffff10; }
+.gw-diffcard__head span:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--key); vertical-align: 1px; }
+.gw-diffcard__nums { display: grid; grid-template-columns: 1fr 1fr; padding: 16px 16px 12px; }
+.gw-diffcard__nums p { margin: 0; font-family: var(--font-display); font-stretch: var(--stretch-hero); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: 33px; line-height: 38px; letter-spacing: -0.02em; white-space: nowrap; }
+.gw-diffcard__nums small { font: 450 12px/16px var(--font-display); font-stretch: var(--stretch-display); letter-spacing: 0.05em; }
+.gw-diffcard__nums .is-del { opacity: 0.55; }
+.gw-diffcard__ratio { margin: 0 16px 14px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--key) 30%, #2a2a2a); overflow: hidden; }
+.gw-diffcard__ratio i { display: block; height: 100%; width: var(--a); background: var(--key); border-radius: 3px; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1600ms var(--ease-count) 400ms; }
+.gw-diffcard.is-in .gw-diffcard__ratio i { transform: none; }
+.gw-diffcard__body { padding: 4px 0 12px; border-top: 1px solid #ffffff10; }
+.gw-diffcard__row { display: flex; align-items: center; height: 17px; opacity: 0; transform: translateX(-10px); }
+.gw-diffcard.is-in .gw-diffcard__row { opacity: 1; transform: none; transition: opacity 300ms linear var(--d), transform var(--dur-enter) var(--ease-out) var(--d); }
+.gw-diffcard__row.is-add { background: color-mix(in srgb, var(--key) 13%, transparent); }
+.gw-diffcard__row.is-del { opacity: 0; }
+.gw-diffcard.is-in .gw-diffcard__row.is-del { opacity: 0.45; }
+.gw-diffcard__n { width: 34px; padding-right: 8px; text-align: right; font: 400 10px/1 var(--font-body); color: #ffffff40; }
+.gw-diffcard__s { width: 16px; font: 700 13px/1 var(--font-body); color: var(--key); }
+.gw-diffcard__code { display: flex; gap: 6px; }
+.gw-diffcard__code i { height: 6px; border-radius: 3px; background: var(--key); opacity: 0.7; }
+.gw-diffcard__row.is-ctx .gw-diffcard__code i { background: #ffffff; opacity: 0.18; }
+.gw-diffcard__row.is-del .gw-diffcard__code { position: relative; }
+.gw-diffcard__row.is-del .gw-diffcard__code::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 1.5px; background: var(--key); }
+
+/* ---------- git log window (page 13) ---------- */
+.gw-log { width: 354px; height: 196px; margin-top: 26px; border-radius: 18px; background: #141414; border: 1px solid #ffffff14; overflow: hidden; text-align: left; box-shadow: 0 24px 60px #0008; position: relative; }
+.gw-log__bar { position: relative; z-index: 2; background: #141414; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-bottom: 1px solid #ffffff10; font: 400 11px var(--font-body); color: var(--white-muted); }
+.gw-log__bar i { width: 9px; height: 9px; border-radius: 50%; background: #ffffff22; }
+.gw-log__bar span { margin-left: 8px; }
+.gw-log ol { list-style: none; margin: 0; padding: 0 16px; }
+.gw-log { -webkit-mask: linear-gradient(#000 calc(100% - 30px), transparent); mask: linear-gradient(#000 calc(100% - 30px), transparent); }
+.gw-log li { font: 400 13px/26px 'JetBrains Mono', ui-monospace, Menlo, monospace; color: var(--key); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gw-log li span { color: #ffffff55; }
+.gw-log li b { color: var(--white); font-weight: 800; background: #ffffff1a; border-radius: 4px; padding: 0 3px; }
+.gw-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 0; padding: 0; width: 354px; }
+.gw-chips li { padding: 8px 14px; border-radius: var(--radius-pill); background: var(--scrim-control, #0000004d); border: 1px solid color-mix(in srgb, var(--key) 40%, transparent); color: var(--key);
+  font-family: var(--font-display); font-stretch: var(--stretch-display); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: 16px; line-height: 18px; }
+.gw-chips li b { font-family: var(--font-body); font-stretch: normal; font-weight: 700; font-size: 14px; opacity: 0.8; margin-left: 4px; }
+.gw-chips li.is-on { background: var(--white); color: var(--on-white); border-color: var(--white); }
+.gw-log__view { position: relative; height: 156px; margin-top: 6px; overflow: hidden; }
+
+/* ---------- legibility: a ground-coloured halo behind copy that sits near field art ---------- */
+.gw-scrim { position: relative; isolation: isolate; }
+.gw-scrim::before { content: ""; position: absolute; z-index: -1; left: -120px; right: -120px; top: -70px; bottom: -70px; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ground) 92%, transparent) 30%, color-mix(in srgb, var(--ground) 55%, transparent) 62%, transparent 100%); filter: blur(10px); }
+
+/* ---------- dial arc ---------- */
+.gw-dial__arc { fill: none; stroke: var(--white); stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 0 1; opacity: 0.45; }
+.gw-dial text { font-size: 10px; letter-spacing: 0.04em; }
+
+/* ---------- skyline tag leader ---------- */
+.gw-sky__tag::after { content: ""; position: absolute; left: 9px; top: 100%; width: 2px; height: 16px; background: var(--white); }
+
+/* ---------- repo covers inside the collage: the name sits high so a neighbour never covers it ---------- */
+.w26-collage .gw-cover b { bottom: auto; top: 17cqw; }
+
+/* ---------- first commit: git show ---------- */
+.gw-show { height: auto; margin-top: 24px; }
+.gw-show__body { padding: 14px 18px 16px; font: 400 13px/22px 'JetBrains Mono', ui-monospace, Menlo, monospace; color: var(--key); }
+.gw-show__body p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gw-show__k { color: #ffffff66; }
+.gw-show__body b { color: var(--white); font-weight: 800; }
+.gw-show__body em { font-style: normal; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--key); color: var(--on-key); font: 700 11px/18px var(--font-body); }
+.gw-show__msg { margin: 12px 0 14px !important; padding-left: 28px; font: 800 20px/26px var(--font-display) !important; font-stretch: var(--stretch-display) !important; font-size-adjust: var(--cap-adjust); white-space: normal !important; }
+.gw-show__stat { display: flex; align-items: center; gap: 10px; color: #ffffff66; }
+.gw-show__stat i { display: flex; gap: 3px; }
+.gw-show__stat s { width: 6px; height: 6px; border-radius: 1.5px; background: var(--key); opacity: 0.35; }
+.gw-show__stat s:first-child { opacity: 1; }
+
+/* ---------- share card: its own surface, art only in the top third ---------- */
+.gw-share { border-radius: 22px; background: #161616; box-shadow: 0 0 0 1px color-mix(in srgb, var(--key) 45%, transparent), 0 30px 80px #000c; }
+.gw-share .w26-sharecard__art { height: 46%; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+.gw-share .w26-sharecard__photo { width: 150px; height: 150px; margin-top: 34px; border-radius: 6px; box-shadow: 0 16px 40px #0009; }
+.gw-share .w26-sharecard__cols { top: 214px; }
+.gw-share .w26-sharecard__stats { top: 360px; }
+.gw-share h4 { font-size: 13px; opacity: 0.75; }
+.gw-share ol { font-size: 16px; line-height: 19px; }
+.gw-share .w26-sharecard__big { font-size: 26px; line-height: 30px; }
+.gw-share .w26-sharecard__foot::before { display: none; }
+.gw-share .w26-sharecard__foot { justify-content: flex-start; gap: 10px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--key) 25%, transparent); }
+.gw-share .w26-sharecard__foot svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- pull requests: a merged-PR list, GitHub's shape in the story's surface ---------- */
+.gw-hero-md { font-size: 132px; line-height: 0.9; margin: 6px 0 4px; }
+.gw-prs { width: 354px; margin-top: 18px; border-radius: 18px; background: #161616; border: 1px solid #ffffff14; overflow: hidden; text-align: left; box-shadow: 0 24px 60px #0008; }
+.gw-prs__head { display: flex; justify-content: space-between; padding: 12px 16px; font: 400 12px/16px var(--font-body); color: var(--white-muted); border-bottom: 1px solid #ffffff10; }
+.gw-prs__head span:last-child { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.gw-prs ul { list-style: none; margin: 0; padding: 4px 0; }
+.gw-prs li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 16px; opacity: 0; transform: translateY(10px); }
+.gw-prs li + li { border-top: 1px solid #ffffff0b; }
+.gw-prs.is-in li { opacity: 1; transform: none; transition: opacity 300ms linear var(--d), transform var(--dur-enter) var(--ease-out) var(--d); }
+.gw-prs li svg { width: 18px; height: 18px; fill: none; stroke: var(--key); stroke-width: 1.6; stroke-linecap: round; }
+.gw-prs__t { margin: 0; font: 600 14px/18px var(--font-body); color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gw-prs__m { margin: 2px 0 0; font: 400 11px/14px "JetBrains Mono", ui-monospace, monospace; color: var(--white-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gw-prs__diff { display: flex; flex-direction: column; align-items: flex-end; font: 400 11px/14px "JetBrains Mono", ui-monospace, monospace; }
+.gw-prs__diff b { color: var(--key); font-weight: 400; }
+.gw-prs__diff s { color: var(--white-muted); text-decoration: none; }
+.gw-prs__stats { display: grid; grid-template-columns: repeat(3, 1fr); width: 354px; margin: 14px 0 0; }
+.gw-prs__stats div { text-align: center; }
+.gw-prs__stats dd { margin: 0; font: 800 30px/1 var(--font-display); font-stretch: 62%; color: var(--key); }
+.gw-prs__stats dt { margin-top: 4px; font: 400 12px/16px var(--font-body); color: var(--white-muted); }
+.gw-prs__stats div + div { border-left: 1px solid #ffffff14; }
+
+/* ---------- agents: sessions per agent as bars, then the counts they ran up ---------- */
+.gw-agents { width: 354px; margin-top: 24px; border-radius: 18px; background: #161616; border: 1px solid #ffffff14; overflow: hidden; text-align: left; box-shadow: 0 24px 60px #0008; }
+.gw-agents__row { padding: 14px 16px 0; }
+.gw-agents__row p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; gap: 10px; }
+.gw-agents__row b { font: 700 15px/18px var(--font-body); color: var(--white); }
+.gw-agents__row span { font: 400 11px/14px "JetBrains Mono", ui-monospace, monospace; color: var(--white-muted); white-space: nowrap; }
+.gw-agents__row i { display: block; height: 10px; border-radius: 5px; background: #ffffff0d; overflow: hidden; }
+.gw-agents__row s { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--key); transform: scaleX(0); transform-origin: left; }
+.gw-agents.is-in .gw-agents__row s { transform: none; transition: transform 1100ms var(--ease-out) var(--d); }
+.gw-agents__foot { display: flex; margin-top: 16px; border-top: 1px solid #ffffff10; }
+.gw-agents__foot p { flex: 1; margin: 0; padding: 12px 16px 14px; }
+.gw-agents__foot p + p { border-left: 1px solid #ffffff10; }
+.gw-agents__foot b { display: block; font: 800 30px/1 var(--font-display); font-stretch: 62%; color: var(--key); }
+.gw-agents__foot span { font: 400 12px/16px var(--font-body); color: var(--white-muted); }
+.gw-sky__tag.is-flip::after { left: auto; right: 9px; }
+.gw-code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
+.gw-tokbody { color: #ffffffcc; }
+.gw-tokbody b { color: #fff; }
+.gw-diffcard--long .gw-diffcard__nums p { font-size: 23px; }
