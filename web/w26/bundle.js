@@ -354,10 +354,11 @@
   /* The measured four-stage count of the minutes page, on a whole-second clock, with its praise tiers. */
   NS.CountUp.minutes = function (final, labels) {
     labels = labels || ['Solid', 'Well done', 'Superb', 'Outstanding'];
+    var k = final < 12000 ? final / 12000 : 1, to = function (v) { return Math.round(v * k); };   /* a small total scales the stages so the count never passes it */
     return {
       stages: [
-        { at: 0, to: 500, dur: 1690, ease: bezier(0.4, 0, 0.2, 1) }, { at: 2000, to: 2000, dur: 700, ease: bezier(0.4, 0, 0.2, 1) },
-        { at: 3000, to: 10000, dur: 680, ease: bezier(0.3, 0, 0.46, 1) }, { at: 4000, to: final, dur: 2000, ease: bezier(0.3, 0, 0.4, 1) }
+        { at: 0, to: to(500), dur: 1690, ease: bezier(0.4, 0, 0.2, 1) }, { at: 2000, to: to(2000), dur: 700, ease: bezier(0.4, 0, 0.2, 1) },
+        { at: 3000, to: to(10000), dur: 680, ease: bezier(0.3, 0, 0.46, 1) }, { at: 4000, to: final, dur: 2000, ease: bezier(0.3, 0, 0.4, 1) }
       ],
       tiers: [
         { at: 0, label: labels[0], color: 'var(--tier-1)' }, { at: 1000, label: labels[1], color: 'var(--tier-2)' },
