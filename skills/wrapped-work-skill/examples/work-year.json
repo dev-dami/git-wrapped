@@ -1,0 +1,38 @@
+{
+  "title": "Work Wrapped 2026: Rae",
+  "mark": "work",
+  "pages": [
+    { "type": "intro", "theme": "lime", "graph": false, "title": "Hey Rae.\nYour 2026 at work\nis ready.", "body": "1,284 tickets. 9 projects. One year.\nLet’s look back." },
+    { "type": "count", "theme": "lime", "praise": ["Solid", "Steady", "Prolific", "Relentless"], "value": 1284, "unit": "tickets closed", "caption": "That’s **5.6 a day** across\n**229 days** you showed up." },
+    { "type": "show", "theme": "lime", "eyebrow": "Your first ticket of 2026", "date": "Jan 2", "time": "9:14 AM", "command": "linear show PAY-1", "kind": "ticket", "id": "PAY-1", "tag": "first of 2026", "message": "Checkout fails when the card is saved twice", "more": "1,283 more to go", "caption": "in **Payments**. The year started small." },
+    { "type": "skyline", "theme": "lime", "eyebrow": "Your 2026, one bar a day", "title": "Every ticket,\nstacked up.", "year": 2026, "seed": "rae", "streak": { "from": "Mar 3", "to": "Apr 18" }, "peak": { "date": "Sep 30", "value": 31, "unit": "tickets" }, "caption": "Your biggest day was **Sep 30**.\n**31 tickets**, end of quarter." },
+    { "type": "count", "theme": "lime", "art": "blobs", "label": "Your longest streak, in days", "value": 47, "caption": "**Mar 3** to **Apr 18**.\nNot one day off." },
+    { "type": "statement", "theme": "lilac", "title": "You don’t just\nlive in one tool.", "body": "You worked across **7** of them this year." },
+    { "type": "rank", "theme": "lilac", "title": "Your top tools", "items": [{ "name": "Linear", "hint": "41% of your hours this year" }, { "name": "Figma" }, { "name": "Notion" }, { "name": "Slack" }, { "name": "Cursor" }] },
+    { "type": "dial", "theme": "lilac", "label": "Your peak hour", "hours": [0, 0, 0, 0, 0, 0, 1, 4, 18, 41, 66, 58, 22, 30, 52, 47, 35, 20, 9, 4, 2, 1, 0, 0], "peak": 10, "caption": "You closed most at **10 am**.\nRight on schedule." },
+    { "type": "reveal", "theme": "lilac", "eyebrow": "Your work type", "name": "The Unblocker", "line": "When something is stuck, it ends up on your desk, and then it isn’t." },
+    { "type": "diff", "theme": "coral", "title": "You closed\n**1,284 tickets** this year", "added": 1402, "removed": 1284, "head": ["2026.board", "9 projects"], "labels": ["opened", "closed"], "seed": "rae", "caption": "The backlog grew a little.\nSo did the product." },
+    { "type": "covers", "theme": "coral", "title": "Your top projects", "items": [
+      { "name": "Payments", "sub": "Q1–Q3", "value": 412, "months": [40, 52, 61, 38, 22, 30, 41, 55, 48, 12, 8, 5] },
+      { "name": "Onboarding", "sub": "Q2", "value": 268, "months": [0, 4, 30, 72, 80, 51, 20, 6, 3, 2, 0, 0] },
+      { "name": "Search", "sub": "H2", "value": 201, "months": [0, 0, 0, 0, 5, 12, 33, 41, 50, 36, 18, 6] },
+      { "name": "Billing", "sub": "Q4", "value": 154, "months": [2, 1, 0, 0, 0, 3, 8, 10, 22, 41, 39, 28] },
+      { "name": "Mobile", "sub": "all year", "value": 121, "months": [9, 11, 10, 12, 8, 10, 9, 11, 12, 10, 9, 10] }
+    ], "caption": "**Payments** got **32%** of your tickets." },
+    { "type": "card", "theme": "coral", "eyebrow": "Where you lived this year", "name": "Payments", "cover": { "name": "Payments", "value": 412, "months": [40, 52, 61, 38, 22, 30, 41, 55, 48, 12, 8, 5] }, "lockup": ["2026", "SHIPPED"], "role": "TOP PROJECT", "score": "NO. 1",
+      "front": [["Tickets", 412], ["Weeks in it", 38]], "back": [["Opened", 455], ["Closed", 412], ["Team", "6 people"], ["Share of year", "32%"]] },
+    { "type": "log", "theme": "coral", "title": "You wrote **“ship”**\n**212 times**", "command": "linear log --oneline", "highlight": "ship", "seed": "rae",
+      "lines": ["ship saved-card dedupe", "spec retry rules for refunds", "ship new onboarding checklist", "fix copy on empty search", "ship billing alerts v2", "triage mobile crash reports", "ship search filters", "write Q3 review"],
+      "chips": [{ "word": "ship", "n": 212 }, { "word": "fix", "n": 188 }, { "word": "spec", "n": 140 }, { "word": "review", "n": 96 }, { "word": "triage", "n": 71 }], "caption": "Your ticket titles, by the numbers." },
+    { "type": "list", "theme": "coral", "eyebrow": "Docs you published", "value": 64, "head": ["recently published", "notion"],
+      "items": [{ "title": "Refunds: retry rules and edge cases", "meta": "Payments · 14 comments" }, { "title": "Onboarding checklist v3", "meta": "Onboarding · 22 comments" }, { "title": "Search filters: what we cut and why", "meta": "Search · 9 comments" }, { "title": "Q3 review", "meta": "Team · 31 comments" }],
+      "stats": [{ "value": 1840, "label": "comments" }, { "value": 212, "label": "reviews" }, { "value": 38, "label": "decisions" }], "caption": "Written down, so nobody had to ask twice." },
+    { "type": "bars", "theme": "lilac", "eyebrow": "Time you gave to people", "title": "You spent **412 hours**\nin meetings.", "head": ["meetings 2026", "618 meetings"],
+      "rows": [{ "name": "1:1s", "value": 164, "detail": "164 hours · 210 meetings" }, { "name": "Planning", "value": 118, "detail": "118 hours · 96 meetings" }, { "name": "Reviews", "value": 80, "detail": "80 hours · 142 meetings" }, { "name": "Standups", "value": 50, "detail": "50 hours · 170 meetings" }],
+      "foot": [{ "value": 96, "label": "meetings you cancelled" }, { "value": 1210, "label": "notes taken" }], "caption": "Your favourite meeting:\n**the one that became a doc**." },
+    { "type": "share", "theme": "lime", "cover": { "name": "Payments", "sub": "top project", "value": 412, "months": [40, 52, 61, 38, 22, 30, 41, 55, 48, 12, 8, 5] }, "foot": "WORK 2026",
+      "cols": [{ "title": "Top Tools", "items": ["Linear", "Figma", "Notion", "Slack", "Cursor"] }, { "title": "Top Projects", "items": ["Payments", "Onboarding", "Search", "Billing", "Mobile"] }],
+      "stats": [{ "label": "Tickets", "value": 1284 }, { "label": "Docs", "value": 64 }] },
+    { "type": "outro", "theme": "lime", "title": "That’s a wrap\non 2026.", "body": "Thanks for every ticket, even the ones\ncalled **“misc”**. See you next sprint." }
+  ]
+}
