@@ -198,3 +198,4 @@ body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 .gw-tokbody { color: #ffffffcc; }
 .gw-tokbody b { color: #fff; }
 .gw-diffcard--long .gw-diffcard__nums p { font-size: 23px; }
+.w26-ranklist__t.gw-rank-long { font-size: 22px; letter-spacing: -0.02em; }

@@ -500,7 +500,8 @@
       var prev = ix; ix = i;
       each(pages, function (p, j) { p.classList.toggle('is-above', j < i); p.classList.toggle('is-below', j > i); });
       NS.rest(pages[i]);
-      setTimeout(function () { if (ix !== i) return; NS.play(pages[i]); if (prev >= 0 && prev !== i) NS.rest(pages[prev]); }, prev < 0 || RM ? 0 : 200);
+      setTimeout(function () { if (ix !== i) return; NS.play(pages[i]); }, prev < 0 || RM ? 0 : 200);
+      if (prev >= 0 && prev !== i) setTimeout(function () { if (ix !== prev) NS.rest(pages[prev]); }, RM ? 0 : 450);   /* rest the old page after the 380 ms push, not during it */
       if (opts.onChange) opts.onChange(i, pages[i]);
     }
     function step(d) { var now = Date.now(); if (now - lock < 450) return; lock = now; go(ix + d); }

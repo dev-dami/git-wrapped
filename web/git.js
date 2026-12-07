@@ -190,7 +190,7 @@
       if (A.tools && A.tools.length >= 3) P.push(page('data-theme="lilac" data-glows data-grain data-timer="3600" data-next data-share="Share this story" data-badge="TOP|' + A.tools.length + '"',
         '<div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">What your agents<br>reached for</h2><ol class="w26-ranklist">' +
         A.tools.map(function (t, i) {
-          return '<li' + (i ? '' : ' class="is-active"') + ' data-reveal><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-ranklist__t">' + esc(t.name) + '</span>' +
+          return '<li' + (i ? '' : ' class="is-active"') + ' data-reveal><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-ranklist__t' + (t.name.length > 11 ? ' gw-rank-long' : '') + '">' + esc(t.name) + '</span>' +
             (i ? '<svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg>' : '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">' + n(t.n) + ' calls, ' + t.share + '% of all calls</span>') + '</li>';
         }).join('') + '</ol></div>'));
     }
@@ -253,8 +253,8 @@
     pagerEl.__w26 = W26.Pager(pagerEl, {
       start: start,
       onChange: function (i, pg) {
-        if (last >= 0) animate(pagerEl.children[last], false);
-        last = i;
+        var prev = last; last = i;
+        if (prev >= 0) setTimeout(function () { if (last !== prev) animate(pagerEl.children[prev], false); }, 450);   /* reset once the push has carried it off screen */
         setTimeout(function () { if (last === i) animate(pg, true); }, 200);
         if (hint && i > 0) { hint.classList.remove('is-in'); }
       }
