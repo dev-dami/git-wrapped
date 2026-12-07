@@ -150,7 +150,8 @@
 
   block('card', { timer: 4200 }, function (p) {
     var lk = p.lockup || ['', ''];
-    var spine = '<div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">' + esc(lk[0]) + ' <em>' + esc(lk[1]) + '</em></span><span class="w26-card__role">' + esc(p.role) + '</span><span class="w26-card__score">' + esc(p.score) + '</span></div>';
+    var lkLen = (lk[0] + ' ' + lk[1]).length, lkFs = lkLen > 12 ? ' style="font-size:' + Math.floor(33 * 12 / lkLen) + 'px"' : '';   /* the spine fits 12 characters at 33 px */
+    var spine = '<div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup"' + lkFs + '>' + esc(lk[0]) + ' <em>' + esc(lk[1]) + '</em></span><span class="w26-card__role">' + esc(p.role) + '</span><span class="w26-card__score">' + esc(p.score) + '</span></div>';
     var nfs = ' style="font-size:' + Math.min(60, Math.floor(60 * 9 / Math.max(9, String(p.name).length))) + 'px"';
     function stats(list) { return '<dl class="w26-card__stats">' + list.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + val(s[1]) + '</dd></div>'; }).join('') + '</dl>'; }
     var c = p.cover || { name: p.name };
@@ -165,22 +166,28 @@
 
   block('log', { art: 'rings', timer: 3800 }, function (p) {
     return '<div class="w26-story__body"><h2 class="w26-h w26-h--light gw-scrim" data-reveal="title">' + fmt(p.title) + '</h2>' +
-      '<div class="gw-log" data-reveal="fade"><div class="gw-log__bar"><i></i><i></i><i></i><span>' + esc(p.command) + '</span></div><div class="gw-log__view"><ol></ol></div></div>' +
+      '<div class="gw-log' + (p.ids === false ? ' gw-log--plain' : '') + '" data-reveal="fade"><div class="gw-log__bar"><i></i><i></i><i></i><span>' + esc(p.command) + '</span></div><div class="gw-log__view"><ol></ol></div></div>' +
       '<ul class="gw-chips">' + (p.chips || []).map(function (w, i) { return '<li data-reveal="pop"' + (i ? '' : ' class="is-on"') + '>' + esc(w.word) + ' <b>' + n(w.n) + '</b></li>'; }).join('') + '</ul>' +
       '<p class="w26-body" data-reveal="fade" data-delay="1500" style="margin-top:22px">' + fmt(p.caption) + '</p></div>';
   });
 
-  var MERGE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="4" cy="13" r="1.8"/><circle cx="12" cy="10" r="1.8"/><path d="M4 4.8v6.4M4.6 4.6C5.5 8 8 9.6 10.2 9.9"/></svg>';
+  var ICONS = {
+    merge: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.8"/><circle cx="4" cy="13" r="1.8"/><circle cx="12" cy="10" r="1.8"/><path d="M4 4.8v6.4M4.6 4.6C5.5 8 8 9.6 10.2 9.9"/></svg>',
+    doc: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.2L12.4 5v9.2H4z"/><path d="M9 1.8V5.2h3.4M6.2 8.4h4M6.2 11h4"/></svg>',
+    check: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M5.2 8.2l2 2 3.8-4"/></svg>',
+    star: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 4 4.3.5-3.2 2.9.9 4.3L8 11.3l-3.9 2.2.9-4.3-3.2-2.9 4.3-.5z"/></svg>',
+    dot: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/></svg>'
+  };
   block('list', { timer: 4200 }, function (p) {
-    var head = p.head || ['', ''], items = p.items || [];
+    var head = p.head || ['', ''], items = p.items || [], icon = p.icon === false ? '<span></span>' : ICONS[p.icon || 'merge'] || ICONS.merge;
     return '<div class="w26-story__body w26-story__body--top" style="padding-top:170px"><p class="w26-eyebrow" data-reveal>' + fmt(p.eyebrow) + '</p>' +
       '<p class="w26-hero gw-hero-md" data-w26-count="' + Math.round(p.value) + '" data-reveal>0</p>' +
       (items.length ? '<div class="gw-prs gw-anim" data-reveal="scale"><div class="gw-prs__head"><span>' + esc(head[0]) + '</span><span>' + esc(head[1]) + '</span></div><ul>' +
         items.slice(0, 4).map(function (r, i) {
-          return '<li style="--d:' + (350 + i * 120) + 'ms">' + MERGE + '<div><p class="gw-prs__t">' + esc(r.title) + '</p><p class="gw-prs__m">' + esc(r.meta) + '</p></div>' +
+          return '<li style="--d:' + (350 + i * 120) + 'ms">' + icon + '<div><p class="gw-prs__t">' + esc(r.title) + '</p><p class="gw-prs__m">' + esc(r.meta) + '</p></div>' +
             (r.plus || r.minus ? '<span class="gw-prs__diff"><b>+' + n(r.plus || 0) + '</b><s>−' + n(r.minus || 0) + '</s></span>' : '') + '</li>';
         }).join('') + '</ul></div>' : '') +
-      (p.stats ? '<dl class="gw-prs__stats" data-reveal="fade" data-delay="900">' + p.stats.map(function (s) { return '<div><dd>' + n(s.value) + '</dd><dt>' + esc(s.label) + '</dt></div>'; }).join('') + '</dl>' : '') +
+      (p.stats ? '<dl class="gw-prs__stats" data-reveal="fade" data-delay="900" style="grid-template-columns:repeat(' + p.stats.length + ',1fr)">' + p.stats.map(function (s) { return '<div><dd>' + n(s.value) + '</dd><dt>' + esc(s.label) + '</dt></div>'; }).join('') + '</dl>' : '') +
       '<p class="w26-body" data-reveal="fade" data-delay="1500" style="margin-top:18px">' + fmt(p.caption) + '</p></div>';
   });
 
@@ -215,7 +222,7 @@
   /* the page frame: theme, art, grain, the auto-advance timer and the share / next controls */
   function frame(p, spec) {
     var b = B[p.type]; if (!b) throw new Error('Unknown block "' + p.type + '". Blocks: ' + Object.keys(B).join(', '));
-    var d = b.d, art = p.art || d.art || 'glows', pick = function (k) { return p[k] !== undefined ? p[k] : d[k]; };
+    var d = b.d, art = p.art || (p.type === 'intro' && p.graph === false ? 'rings' : d.art) || 'glows', pick = function (k) { return p[k] !== undefined ? p[k] : d[k]; };
     var share = pick('share'), timer = pick('timer'), cta = pick('cta');
     return '<section class="w26-story" data-w26-story data-bar="none"' + attr('data-theme', p.theme || 'lime') + (art === 'glows' ? ' data-glows' : attr('data-art', art)) + ' data-grain' +
       attr('data-timer', timer) + (pick('next') === false ? '' : ' data-next') + attr('data-share', share === false ? null : share === undefined || share === true ? 'Share this story' : share) +

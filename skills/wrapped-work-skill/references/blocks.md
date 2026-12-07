@@ -21,7 +21,7 @@ Every page is `{ "type": <block>, "theme": "lime" | "lilac" | "coral", ...props 
 
 | Block | Default art, timer | Props | Use it for |
 |---|---|---|---|
-| `intro` | glows, 2600 | `title`, `body`, `graph` (false hides the commit-graph drawing) | the opening greeting |
+| `intro` | glows, 2600 | `title`, `body`, `graph` (false hides the commit-graph drawing and switches the art to `rings`) | the opening greeting |
 | `count` | rings | `value`, `unit`, `caption`, plus either `praise` (exactly 4 tier labels; runs the 6 s climb) or `label` (a plain label over a short count). `bright: true` makes the caption white on busy art. | one big number |
 | `show` | glows, 3600 | `eyebrow`, `date`, `time` (rolls in), `command`, `kind`, `id`, `tag`, `message`, `more`, `caption` | the first item of the year, shown as a terminal record |
 | `skyline` | glows, 4200 | `eyebrow`, `title`, `year`, `days` (`{"YYYY-MM-DD": n}`; leave it out and a seeded year matching `peak` and `streak` is drawn, so say it's illustrative), `peak` `{date, value, unit}`, `streak` `{from, to}` (dates as "Mon D"), `seed`, `caption` | every day of the year as 3D bars |
@@ -31,9 +31,9 @@ Every page is `{ "type": <block>, "theme": "lime" | "lilac" | "coral", ...props 
 | `reveal` | portal, 3800 | `eyebrow`, `name` (the last word drops to its own line), `line` | a persona or type |
 | `diff` | blobs, 3400 | `title`, `added`, `removed`, `labels` `[a, b]`, `head` `[left, right]`, `seed`, `caption` | two opposing totals as a diff card |
 | `covers` | glows, 4000 | `title`, `items` `[{name, sub, value, months[12]}]`, `caption` | top 5 projects, each with generated sleeve art |
-| `card` | glows, 4200 | `eyebrow`, `name`, `cover` (a sleeve, below), `lockup` `[year, word]`, `role`, `score`, `front` and `back` (`[[label, value]]`), `hint` | a flippable trading card for the top item |
-| `log` | rings, 3800 | `title`, `command`, `lines` (scrolled; the `highlight` word is lit), `chips` `[{word, n}]`, `seed`, `caption` | most-used words |
-| `list` | glows, 4200 | `eyebrow`, `value`, `head`, `items` `[{title, meta, plus, minus}]` (up to 4; `plus` and `minus` add a green and red `+N −N` badge, so leave them out when there's no pair), `stats` `[{value, label}]` (2–3), `caption` | a count with recent items |
+| `card` | glows, 4200 | `eyebrow`, `name`, `cover` (a sleeve, below), `lockup` `[year, word]` (shrinks past 12 characters), `role`, `score`, `front` and `back` (`[[label, value]]`), `hint` | a flippable trading card for the top item |
+| `log` | rings, 3800 | `title`, `command`, `lines` (scrolled; the `highlight` word is lit), `ids` (`false` drops the commit-style hashes for non-code lines), `chips` `[{word, n}]`, `seed`, `caption` | most-used words |
+| `list` | glows, 4200 | `eyebrow`, `value`, `head`, `items` `[{title, meta, plus, minus}]` (up to 4; `plus` and `minus` add a green and red `+N −N` badge, so leave them out when there's no pair), `icon` (`merge`, `doc`, `check`, `star`, `dot`, or `false`; default `merge`), `stats` `[{value, label}]` (2–3), `caption` | a count with recent items |
 | `bars` | glows, 4200 | `eyebrow`, `title`, `head`, `rows` `[{name, value, detail}]`, `foot` `[{value, label}]`, `caption` | a split across a few groups |
 | `share` | glows, no timer | `cover`, `cols` `[{title, items}]`, `stats` `[{label, value}]` (2), `foot`, `field` (sleeve art) | the closing share card |
 | `outro` | arcs, no next | `title`, `body`, `replay` (button text; `false` hides it) | the last page |

@@ -17,7 +17,7 @@ for (let p = +from; p <= +to; p++) {
   const n = await pg.evaluate(() => document.querySelectorAll('#pager > .w26-story').length);
   if (!n) { console.log('NO PAGE', p); await pg.close(); break; }
   for (let f = 0; f < Math.round(+at / (1000 / 60)); f++) await pg.evaluate(dt => window.__vt(dt, true), 1000 / 60);
-  await pg.screenshot({ path: `${out}/p${String(p).padStart(2, '0')}.png` });
+  await pg.screenshot({ path: `${out}/p${String(p).padStart(2, '0')}.png`, timeout: 180000 });
   await pg.close();
 }
 await browser.close(); console.log('snap done');
