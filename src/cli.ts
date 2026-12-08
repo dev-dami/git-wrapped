@@ -19,6 +19,7 @@ const HELP = `git-wrapped: your year in code, as a story
   --out wrapped.json   also write the data to a file
   --json               print the data and exit, no server
   --demo               skip collecting and play the demo data
+  --spec story.json    play a story spec instead of collecting (see skills/wrapped-work-skill)
   --no-github --no-git --no-agents   skip a source
   --port 4174          port for the local server (default: any free port)
 `;
@@ -56,7 +57,9 @@ async function collect() {
   return story({ year, name: typeof opt.name === 'string' ? opt.name : undefined, local, gh, agents: ag });
 }
 
-const data = opt.demo ? await Bun.file(join(web, 'demo.json')).json() : await collect().catch(e => { log(String(e.message || e)); process.exit(1); });
+const data = opt.demo ? await Bun.file(join(web, 'demo.json')).json()
+  : typeof opt.spec === 'string' ? await Bun.file(resolve(opt.spec)).json()
+  : await collect().catch(e => { log(String(e.message || e)); process.exit(1); });
 const body = JSON.stringify(data, null, 1);
 if (typeof opt.out === 'string') { await Bun.write(opt.out, body + '\n'); log(`Wrote ${opt.out}`); }
 if (opt.json) { console.log(body); process.exit(0); }

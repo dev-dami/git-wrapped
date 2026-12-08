@@ -29,6 +29,7 @@ Each source is optional. A missing one is skipped, and its pages drop out of the
 --out wrapped.json   also write the data to a file
 --json               print the data and exit
 --demo               play the invented demo data
+--spec story.json    play any story spec instead of collecting
 --no-github --no-git --no-agents   skip a source
 --port 4174          fixed port for the local server
 --no-open            don't open a browser
@@ -52,8 +53,21 @@ It closes on a share card.
 | `src/cli.ts` | the command: arguments, collecting, the local server |
 | `src/sources/` | one reader per source: `git.ts`, `github.ts`, `agents.ts` |
 | `src/story.ts` | merges the sources into the JSON the story plays |
-| `web/` | the story: `git.js` builds the pages, `pieces.js` the git-native components, `skyline.js` the 3D calendar |
+| `web/story.js` | the story engine: plays a spec of pages, each one block (count, rank, skyline, card…) |
+| `web/git.js` | the Git adapter: turns the collected data into a spec |
+| `web/pieces.js`, `web/skyline.js` | the git-native components and the 3D calendar |
+| `skills/wrapped-work-skill/` | an agent skill for composing a Wrapped from any work data, plus the 60 fps recorder |
 | `web/w26/` | the Wrapped '26 Study design system (tokens, components and motion), vendored |
+
+## Your own Wrapped, for any work
+
+The story is composable: a spec is a list of pages, and each page is one block with its props. Write one for tickets, docs, meetings or sales, then play it:
+
+```bash
+bun src/cli.ts --spec skills/wrapped-work-skill/examples/work-year.json
+```
+
+The blocks, design rules and a recorder that renders smooth 60 fps video are in [`skills/wrapped-work-skill`](skills/wrapped-work-skill/SKILL.md).
 
 To work on the story without collecting, run `bun src/cli.ts --demo`, or serve `web/` with any static server and open `index.html`.
 
